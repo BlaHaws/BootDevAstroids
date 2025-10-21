@@ -28,6 +28,14 @@ def main():
                 return
             
         updatable.update(dt)
+        for item in updatable:
+            try:
+                if item.check_collision(player):
+                    print("Game over!")
+                    return
+            except:
+                pass
+        
         screen.fill("black")
 
         for item in drawable:
